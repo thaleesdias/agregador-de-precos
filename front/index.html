@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agregador de Preços - Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Agregador de Preços</h1>
+      <p>Teste as requisições da API backend diretamente do front.</p>
+    </header>
+
+    <section class="card" id="auth-card">
+      <h2>Autenticação</h2>
+      <div class="form-row">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-row">
+        <label>Senha</label>
+        <input id="password" type="password" placeholder="Senha" />
+      </div>
+      <div class="form-row">
+        <label>Nome (registro)</label>
+        <input id="name" type="text" placeholder="Nome completo" />
+      </div>
+      <div class="button-row">
+        <button id="registerBtn">Registrar</button>
+        <button id="loginBtn">Entrar</button>
+      </div>
+      <div class="status" id="authStatus"></div>
+      <div class="token-box">
+        <strong>Token:</strong>
+        <textarea id="tokenValue" readonly></textarea>
+      </div>
+    </section>
+
+    <section class="card" id="create-product-card">
+      <h2>Cadastrar Produto</h2>
+      <div class="form-row">
+        <label>Nome do produto</label>
+        <input id="productName" type="text" placeholder="Nome do produto" />
+      </div>
+      <div class="form-row">
+        <label>Descrição</label>
+        <textarea id="productDescription" placeholder="Descrição do produto"></textarea>
+      </div>
+      <div class="button-row">
+        <button id="createProductBtn">Cadastrar Produto</button>
+      </div>
+      <div class="status" id="createProductStatus"></div>
+    </section>
+
+    <section class="card" id="add-price-card">
+      <h2>Adicionar Preço ao Produto</h2>
+      <div class="form-row">
+        <label>ID do Produto</label>
+        <input id="priceProductId" type="text" placeholder="Cole o ID do produto aqui" />
+      </div>
+      <div class="form-row">
+        <label>ID da Loja</label>
+        <input id="priceStoreId" type="text" placeholder="ID da loja (use: store-example)" />
+      </div>
+      <div class="form-row">
+        <label>Preço</label>
+        <input id="priceValue" type="number" min="0" step="0.01" placeholder="199.90" />
+      </div>
+      <div class="form-row">
+        <label>URL do Produto</label>
+        <input id="priceUrl" type="url" placeholder="https://loja.com/produto" />
+      </div>
+      <div class="form-row">
+        <label>URL da Imagem (opcional)</label>
+        <input id="priceImage" type="url" placeholder="https://loja.com/imagem.jpg" />
+      </div>
+      <div class="button-row">
+        <button id="addPriceBtn">Adicionar Preço</button>
+      </div>
+      <div class="status" id="addPriceStatus"></div>
+    </section>
+
+    <section class="card" id="scrape-card">
+      <h2>Buscar Preços Automáticos</h2>
+      <div class="form-row">
+        <label>Termo de Busca</label>
+        <input id="scrapeSearchTerm" type="text" placeholder="Ex: iPhone 15, notebook dell" />
+      </div>
+      <div class="form-row">
+        <label>ID do Produto (para salvar preços)</label>
+        <input id="scrapeProductId" type="text" placeholder="Cole o ID do produto aqui" />
+      </div>
+      <div class="button-row">
+        <button id="scrapeBtn">Buscar Preços</button>
+        <button id="scrapeAndSaveBtn">Buscar e Salvar Preços</button>
+      </div>
+      <div class="status" id="scrapeStatus"></div>
+      <div id="scrapedResults"></div>
+    </section>
+
+    <section class="card" id="products-card">
+      <h2>Produtos</h2>
+      <div class="button-row">
+        <button id="loadProductsBtn">Carregar produtos</button>
+      </div>
+      <div class="filter-row">
+        <label>Preço mínimo</label>
+        <input id="minPrice" type="number" min="0" step="0.01" />
+        <label>Preço máximo</label>
+        <input id="maxPrice" type="number" min="0" step="0.01" />
+        <label>Ordenar</label>
+        <select id="sortOrder">
+          <option value="price_asc">Menor preço</option>
+          <option value="price_desc">Maior preço</option>
+        </select>
+        <button id="applyFilterBtn">Aplicar filtro</button>
+      </div>
+      <div id="productsList"></div>
+      <div class="status" id="productsStatus"></div>
+    </section>
+
+    <section class="card" id="product-detail-card">
+      <h2>Detalhes do produto</h2>
+      <div id="productDetail"></div>
+      <div class="actions-row">
+        <button id="favoriteBtn" disabled>Favoritar produto</button>
+      </div>
+      <div class="form-row">
+        <label>Preço alvo</label>
+        <input id="alertPrice" type="number" min="0" step="0.01" />
+        <button id="createAlertBtn" disabled>Criar alerta</button>
+      </div>
+      <div class="status" id="detailStatus"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
