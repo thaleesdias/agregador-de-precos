@@ -1,15 +1,19 @@
 # Agregador de Preços
 
-Projeto backend para agregar preços de produtos com scraping, registros e alertas.
+Sistema completo para agregar e monitorar preços de produtos em tempo real. Faz scraping automático da **Amazon** e **Mercado Livre**, salva histórico de preços e permite criar alertas quando o preço cai.
 
-## Fase 1 — Base do projeto
-- Configuração Node.js + TypeScript
-- ESLint e Prettier
-- Configuração de Docker
-- Banco PostgreSQL com Prisma
-- Estrutura inicial de servidor Express
+## 🎯 Funcionalidades
 
-## Como começar
+- **Scraping Automático**: Busca preços em Amazon e Mercado Livre
+- **Histórico de Preços**: Mantém registro completo de variações de preço
+- **Interface Web**: Dashboard funcional para testar e gerenciar produtos
+- **API REST**: Endpoints completos para integração
+- **Autenticação**: Sistema de usuários com JWT
+- **Alertas de Preço**: Notificações quando o preço cai
+- **Favoritos**: Salvar produtos favoritos
+- **Banco de Dados**: PostgreSQL com Prisma ORM
+
+## 🚀 Como começar
 
 1. Copie o exemplo de ambiente:
    ```bash
@@ -24,50 +28,141 @@ Projeto backend para agregar preços de produtos com scraping, registros e alert
    npm run dev
    ```
 
-## Scripts disponíveis
+## 📋 Scripts disponíveis
 
 - `npm run dev` — inicia em modo de desenvolvimento
-- `npm run build` — compila o TypeScript
-- `npm run start` — executa build compilado
+- `npm run build` — compila o TypeScript para JavaScript
+- `npm run start` — executa o servidor compilado
 - `npm run lint` — verifica código com ESLint
 - `npm run format` — formata código com Prettier
-- `npm run prisma:migrate` — roda migrations do Prisma
+- `npm run prisma:migrate` — executa migrations do banco
 - `npm run prisma:seed` — popula dados iniciais
 
-## Endpoints iniciais
+## 🔌 API Endpoints
 
-- `GET /health` — verifica se a API está respondendo
-- `GET /` — mensagem de boas-vindas
-- `POST /auth/register` — registra usuário e gera token JWT
-- `POST /auth/login` — autentica usuário e retorna token
-- `GET /products` — lista produtos
-- `POST /products` — cria um novo produto
-- `GET /products/:id` — busca produto por id
-- `POST /products/:id/prices` — adiciona preço a um produto
+### Autenticação
+- `POST /auth/register` — criar nova conta
+- `POST /auth/login` — fazer login e obter JWT token
+
+### Produtos
+- `GET /products` — listar todos os produtos
+- `POST /products` — criar novo produto
+- `GET /products/:id` — buscar produto por ID
 - `GET /products/:id/history` — histórico de preços do produto
-- `GET /api/scrape` — busca preços automaticamente (Amazon/Mercado Livre)
-- `POST /api/scrape-and-save` — busca e salva preços automaticamente
-- `POST /users/favorites` — favoritar produto (Bearer token)
-- `POST /users/alerts` — criar alerta de preço (Bearer token)
-- `DELETE /users/alerts/:id` — remover alerta (Bearer token)
 
-## Frontend
+### Preços
+- `POST /products/:id/prices` — adicionar preço manualmente
 
-O frontend estático está em `front/` e é servido pelo backend.
-Após iniciar o backend, acesse:
+### Web Scraping (Novo!)
+- `GET /api/scrape?searchTerm=iPhone` — buscar preços automaticamente na Amazon e Mercado Livre
+- `POST /api/scrape-and-save` — buscar e salvar preços para um produto específico
 
+### Usuário (Requer autenticação)
+- `POST /users/favorites` — adicionar produto aos favoritos
+- `POST /users/alerts` — criar alerta de preço
+- `DELETE /users/alerts/:id` — remover alerta
+
+## 🌐 Interface Web
+
+O frontend está em `front/` e é servido automaticamente pelo backend.
+
+### Como acessar
+Após iniciar o servidor, abra no navegador:
 ```bash
-http://localhost:4000/
+http://localhost:4000
 ```
 
-## Docker
+### Recursos da interface
+- **Cadastrar Produto**: Adicione novos produtos para monitorar
+- **Buscar Preços Automáticos**: Digite um termo de busca e veja preços em tempo real da Amazon e Mercado Livre
+- **Salvar Preços**: Selecione um produto e salve automaticamente os preços encontrados
+- **Listar Produtos**: Visualize todos os produtos com menor preço atualizado
+- **Histórico**: Acompanhe a evolução de preços
+
+## 🐳 Docker
+
+Para executar com Docker Compose (inclui PostgreSQL):
 
 ```bash
 docker compose up --build
 ```
 
-## Próximos passos
+Isso inicia:
+- Backend na porta 4000
+- PostgreSQL na porta 5432
 
-- Modelar entidades com Prisma
-- Criar controllers e rotas para a API REST
-- Implementar autenticação e rotas de produtos
+## 📦 Dependências Principais
+
+- **Express.js**: Framework web
+- **TypeScript**: Tipagem estática
+- **Prisma**: ORM para banco de dados
+- **PostgreSQL**: Banco de dados
+- **Axios + Cheerio**: Web scraping
+- **JWT**: Autenticação
+
+## 🔄 Fluxo de Uso
+
+1. **Cadastre um produto**: Via frontend ou API
+2. **Busque preços automaticamente**: Use a função de scraping
+3. **Preços são salvos**: Histórico mantido no banco
+4. **Configure alertas**: Receba notificações de quedas de preço
+5. **Monitore**: Via interface web ou API
+
+## 📝 Variáveis de Ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+DATABASE_URL="postgresql://usuario:senha@localhost:5432/agregador"
+PORT=4000
+JWT_SECRET=sua-chave-secreta-super-segura
+```
+
+Ver `.env.example` para mais detalhes.
+
+## 🛠️ Desenvolvimento
+
+### Estrutura do projeto
+```
+src/
+  ├── controllers/     # Lógica dos endpoints
+  ├── routes/          # Definição de rotas
+  ├── services/        # Lógica de negócio (scraping, etc)
+  ├── middleware/      # Middlewares (autenticação, etc)
+  ├── utils/           # Funções utilitárias
+  └── app.ts           # Configuração Express
+prisma/
+  ├── schema.prisma    # Modelo de banco de dados
+  ├── migrations/      # Histórico de mudanças no banco
+  └── seed.ts          # Dados iniciais
+front/
+  ├── index.html       # Interface web
+  ├── app.js           # Lógica frontend
+  └── styles.css       # Estilos
+```
+
+### Primeiros passos
+1. Copie `.env.example` para `.env`
+2. Instale dependências: `npm install`
+3. Configure o banco: `npm run prisma:migrate`
+4. Popule dados de teste: `npm run prisma:seed`
+5. Inicie o desenvolvimento: `npm run dev`
+
+## � Próximos Passos
+
+- [ ] Adicionar suporte para URLs diretas de produtos (Amazon, Mercado Livre)
+- [ ] Expandir scraping para mais lojas (Casas Bahia, Magazine Luiza, etc)
+- [ ] Implementar agendamento automático de scraping
+- [ ] Melhorar seletores CSS conforme mudanças nos sites
+- [ ] Adicionar cache com Redis
+- [ ] Interface mobile responsiva
+- [ ] Dashboard administrativo
+- [ ] Sistema de notificações por email
+
+## 🤝 Contribuições
+
+Sugestões e pull requests são bem-vindos!
+
+## 📄 Licença
+
+MIT
