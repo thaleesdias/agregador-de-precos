@@ -17,10 +17,11 @@ Sistema completo para agregar e monitorar preços de produtos em tempo real. Faz
 
 1. Copie o exemplo de ambiente:
    ```bash
-   cp .env.example .env
+   cp backend/.env.example backend/.env
    ```
 2. Instale as dependências:
    ```bash
+   cd backend
    npm install
    ```
 3. Execute localmente:
@@ -29,6 +30,8 @@ Sistema completo para agregar e monitorar preços de produtos em tempo real. Faz
    ```
 
 ## 📋 Scripts disponíveis
+
+Execute estes comandos dentro de `backend/`.
 
 - `npm run dev` — inicia em modo de desenvolvimento
 - `npm run build` — compila o TypeScript para JavaScript
@@ -64,7 +67,7 @@ Sistema completo para agregar e monitorar preços de produtos em tempo real. Faz
 
 ## 🌐 Interface Web
 
-O frontend está em `front/` e é servido automaticamente pelo backend.
+O frontend está em `frontend/` e é servido automaticamente pelo backend.
 
 ### Como acessar
 Após iniciar o servidor, abra no navegador:
@@ -110,7 +113,7 @@ Isso inicia:
 
 ## 📝 Variáveis de Ambiente
 
-Crie um arquivo `.env` na raiz do projeto:
+Crie um arquivo `.env` dentro de `backend/`:
 
 ```env
 DATABASE_URL="postgresql://usuario:senha@localhost:5432/agregador"
@@ -118,35 +121,38 @@ PORT=4000
 JWT_SECRET=sua-chave-secreta-super-segura
 ```
 
-Ver `.env.example` para mais detalhes.
+Ver `backend/.env.example` para mais detalhes.
 
 ## 🛠️ Desenvolvimento
 
 ### Estrutura do projeto
 ```
-src/
-  ├── controllers/     # Lógica dos endpoints
-  ├── routes/          # Definição de rotas
-  ├── services/        # Lógica de negócio (scraping, etc)
-  ├── middleware/      # Middlewares (autenticação, etc)
-  ├── utils/           # Funções utilitárias
-  └── app.ts           # Configuração Express
-prisma/
-  ├── schema.prisma    # Modelo de banco de dados
-  ├── migrations/      # Histórico de mudanças no banco
-  └── seed.ts          # Dados iniciais
-front/
+backend/
+  ├── src/
+  │   ├── controllers/ # Lógica dos endpoints
+  │   ├── routes/      # Definição de rotas
+  │   ├── services/    # Lógica de negócio (scraping, etc)
+  │   ├── middleware/  # Middlewares (autenticação, etc)
+  │   ├── utils/       # Funções utilitárias
+  │   └── app.ts       # Configuração Express
+  ├── prisma/
+  │   ├── schema.prisma
+  │   ├── migrations/
+  │   └── seed.ts
+  └── package.json
+frontend/
   ├── index.html       # Interface web
   ├── app.js           # Lógica frontend
   └── styles.css       # Estilos
 ```
 
 ### Primeiros passos
-1. Copie `.env.example` para `.env`
-2. Instale dependências: `npm install`
-3. Configure o banco: `npm run prisma:migrate`
-4. Popule dados de teste: `npm run prisma:seed`
-5. Inicie o desenvolvimento: `npm run dev`
+1. Copie `backend/.env.example` para `backend/.env`
+2. Entre no backend: `cd backend`
+3. Instale dependências: `npm install`
+4. Configure o banco: `npm run prisma:migrate`
+5. Popule dados de teste: `npm run prisma:seed`
+6. Inicie o desenvolvimento: `npm run dev`
 
 ## � Próximos Passos
 

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { scrapingService, ScrapedProduct } from '../services/scrapingService';
+import { scrapingService } from '../services/scrapingService';
 import prisma from '../prismaClient';
 
 export async function scrapeProducts(req: Request, res: Response) {

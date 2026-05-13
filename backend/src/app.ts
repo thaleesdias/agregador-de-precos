@@ -13,7 +13,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../front')));
+app.use(express.static(path.join(__dirname, '../../frontend')));
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', environment: process.env.NODE_ENV || 'development' });
@@ -25,7 +25,7 @@ app.use('/users', userRoutes);
 app.use('/api', scrapingRoutes);
 
 app.get('*', (_req, res) => {
-  res.sendFile(path.join(__dirname, '../front/index.html'));
+  res.sendFile(path.join(__dirname, '../../frontend/index.html'));
 });
 
 export default app;
